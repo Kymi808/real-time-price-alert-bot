@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import pandas as pd
 from data import fetch_history
 from strategy import apply_sma_crossover
@@ -38,5 +40,7 @@ def daily_summary() -> str:
             f"| vol {vol_chg:+.0f}% | {sma_status}{sig_str}"
         )
 
-    header = f"**Daily Summary  ({df.index[-1].date()})**\n"
+    header = f"**Daily Summary  ({datetime.now().date()})**\n"
+    if not sections:
+        return header + "_No tickers had usable data._"
     return header + "\n".join(sections)
